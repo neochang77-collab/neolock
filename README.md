@@ -1,12 +1,26 @@
 # Neolock
 
-A modern, offline-first password vault for Android with a dark "glass" interface.
-Neolock is a ground-up rewrite of the functionality found in the *Wallet* app (`com.citc.wallet` v2.7) —
-new code, new UI, current Android APIs.
+A modern, offline-first password vault for Android with Dark & light Neumorphicinterface.
+**Your passwords, cards and private records in one encrypted vault that stays on your phone.**
+
+## Why Neolock
+
+* **Offline first.** No account to create and no Neolock server. The internet is used only if you turn on Google Drive backup.
+* **Strong encryption.** AES-256-GCM, with the key derived from your master password (PBKDF2-HMAC-SHA256, 600,000 iterations).
+* **Recovery key.** A 24-character key, shown once, opens your vault and backups if you forget the master password.
+* **Biometric unlock.** Open the vault with your fingerprint, with the master password asked again every 14 days.
+* **Autofill, only if you want it.** Fill logins and cards in other apps. It is off until you turn it on.
+* **Typo-tolerant search.** Find an item even when you misspell it. Hidden values are never searched.
+* **Automatic icons.** Items get a fitting icon from their name, and you can change the icon and colour.
+* **Encrypted Google Drive backup.** Optional daily check and backup after changes, kept as one file in your own Drive.
+* **Helpful reminders.** Notifications prompt you to save new logins and warn when Drive is full.
+* **Built-in protection.** Screenshot blocking, clipboard auto-clear, auto-lock and delays after wrong attempts.
+
+## Technical details
 
 * **Target:** Android 16 (API 36) · **Min:** Android 8.0 (API 26)
 * **Stack:** Kotlin 2.1 · Jetpack Compose (Material 3) · AGP 8.11 · Gradle 8.14 · JDK 17
-* **Permissions:** `USE_BIOMETRIC` and `INTERNET` (optional Google Drive backup only).
+* **Permissions:** `USE_BIOMETRIC`, `INTERNET` (optional Google Drive backup only) and `POST_NOTIFICATIONS` (reminders).
 
 ## Build on GitHub (no local setup)
 
@@ -14,10 +28,9 @@ new code, new UI, current Android APIs.
 2. Open the **Actions** tab → *Build Neolock APK* runs automatically (or press **Run workflow**).
 3. When it finishes, download **Neolock-release** (or **Neolock-debug**) from the run's *Artifacts*, unzip, install the `.apk`.
 
-## Signing and updates (required)
-Add the repository secrets `NEOLOCK_KEYSTORE_BASE64` and `NEOLOCK_KEYSTORE_PASSWORD`. Every build is then signed with the same key and installs over the previous one. Never change or lose the key.
 
 ## Google Drive backup setup (once)
+
 1. In Google Cloud Console create a project and enable the **Google Drive API**.
 2. Configure the OAuth consent screen with scope `drive.file`, then publish it to production.
 3. Create an OAuth client of type **Android**: package `com.neolock.app`, SHA-1 of your signing key.
@@ -36,9 +49,8 @@ app/src/main/java/com/neolock/app/
   MainActivity.kt          single-activity host, auto-lock hooks
   AppViewModel.kt          session state, navigation, auto-lock, CRUD, backup/import
   data/                    Models, Crypto, VaultStore, Settings, PasswordTools, WalletXml, Clip, BiometricHelper
-  ui/                      Glass.kt (glass design system), NeolockRoot.kt, theme/
+  ui/                      Glass.kt (design system), NeolockRoot.kt, theme/
   ui/screens/              Onboarding+Unlock, Home, Group, Entry, Search, Generator, Settings, Help
-docs/ANALYSIS.md           what the original APK does and how each feature maps to Neolock
 ```
 
 ## Security design
