@@ -1,6 +1,6 @@
 # Neolock
 
-A modern, offline-first password vault for Android with Dark & light Neumorphicinterface.
+A modern, offline-first password vault for Android with Dark & light Neumorphic interface.
 **Your passwords, cards and private records in one encrypted vault that stays on your phone.**
 
 ## Why Neolock
